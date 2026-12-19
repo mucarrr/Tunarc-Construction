@@ -1,9 +1,7 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import type { MediaAsset } from "@/lib/media";
+import { SiteVideo } from "@/components/ui/SiteVideo";
 import { cn } from "@/lib/cn";
+import type { MediaAsset } from "@/lib/media";
 
 type SiteMediaProps = {
   asset: MediaAsset;
@@ -20,50 +18,38 @@ export function SiteMedia({
   sizes = "100vw",
   priority = false,
 }: SiteMediaProps) {
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const posterSrc = asset.kind === "video" ? asset.poster : asset.src;
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduceMotion(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    const el = videoRef.current;
-    if (!el || asset.kind !== "video" || reduceMotion) return;
-    el.play().catch(() => {});
-  }, [asset, reduceMotion]);
-
-  if (asset.kind === "video" && !reduceMotion) {
+  if (asset.kind === "video") {
     return (
-      <video
-        ref={videoRef}
-        className={cn("absolute inset-0 h-full w-full object-cover", className)}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster={asset.poster}
-        aria-label={alt}
-      >
-        <source src={asset.src} type="video/mp4" />
-      </video>
+      <>
+        <Image
+          src={posterSrc}
+          alt={alt}
+          fill
+          sizes={sizes}
+          preload={priority}
+          fetchPriority={priority ? "high" : undefined}
+          className={cn("object-cover", className)}
+        />
+        <SiteVideo
+          src={asset.src}
+          alt={alt}
+          className={className}
+          priority={priority}
+        />
+      </>
     );
   }
 
-  const src = asset.kind === "video" ? asset.poster : asset.src;
-
   return (
     <Image
-      src={src}
+      src={posterSrc}
       alt={alt}
       fill
       sizes={sizes}
-      priority={priority}
+      preload={priority}
+      fetchPriority={priority ? "high" : undefined}
       className={cn("object-cover", className)}
     />
   );

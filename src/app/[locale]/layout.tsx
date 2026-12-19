@@ -67,14 +67,19 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const clientMessages = {
+    nav: messages.nav,
+    contact: messages.contact,
+  };
 
   return (
     <html
       lang={locale}
+      data-scroll-behavior="smooth"
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-ink">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           <SiteJsonLd />
           <Header />
           <main className="flex-1">{children}</main>

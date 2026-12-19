@@ -48,7 +48,7 @@ export function Header() {
             src={overlay ? "/brand/logo-dark.svg" : "/brand/logo-light.svg"}
             alt="TUNARC"
             fill
-            priority
+            loading="eager"
             className="object-contain object-left"
           />
         </Link>

@@ -18,17 +18,33 @@ const securityHeaders = [
   },
 ];
 
+const staticAssetCacheHeader = [
+  {
+    key: "Cache-Control",
+    value: "public, max-age=604800, stale-while-revalidate=2592000",
+  },
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["nodemailer"],
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2592000,
   },
   async headers() {
     return [
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source: "/media/:path*",
+        headers: staticAssetCacheHeader,
+      },
+      {
+        source: "/brand/:path*",
+        headers: staticAssetCacheHeader,
       },
     ];
   },
