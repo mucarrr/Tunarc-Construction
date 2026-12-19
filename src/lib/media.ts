@@ -20,14 +20,14 @@ export type MediaAsset = ImageAsset | VideoAsset;
 export const media = {
   hero: {
     kind: "video",
-    src: "/media/hero/loop.mp4",
-    poster: "/media/hero/poster.jpg",
+    src: "/media/hero/hero-skyline.mp4",
+    poster: "/media/hero/hero-skyline-poster.jpg",
     altKey: "hero",
   },
   about: {
     kind: "video",
-    src: "/media/about/loop.mp4",
-    poster: "/media/about/poster.jpg",
+    src: "/media/about/superstructure.mp4",
+    poster: "/media/about/superstructure-poster.jpg",
     altKey: "about",
   },
   services: {

@@ -25,6 +25,8 @@ const staticAssetCacheHeader = [
   },
 ];
 
+const isProd = process.env.NODE_ENV === "production";
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["nodemailer"],
@@ -38,14 +40,18 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
-      {
-        source: "/media/:path*",
-        headers: staticAssetCacheHeader,
-      },
-      {
-        source: "/brand/:path*",
-        headers: staticAssetCacheHeader,
-      },
+      ...(isProd
+        ? [
+            {
+              source: "/media/:path*",
+              headers: staticAssetCacheHeader,
+            },
+            {
+              source: "/brand/:path*",
+              headers: staticAssetCacheHeader,
+            },
+          ]
+        : []),
     ];
   },
 };

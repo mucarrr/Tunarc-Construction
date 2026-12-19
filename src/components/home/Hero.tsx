@@ -14,13 +14,13 @@ export async function Hero() {
         priority
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-linear-to-r from-ink/80 via-ink/45 to-ink/15" />
+      <div className="absolute inset-0 bg-linear-to-r from-ink/88 via-ink/55 to-ink/15" />
       <div className="absolute inset-0 bg-linear-to-t from-ink/75 via-transparent to-ink/35" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[15%] bg-linear-to-b from-black/60 to-transparent" />
 
       <div className="relative z-10 mx-auto flex min-h-svh max-w-6xl flex-col justify-end px-5 pb-16 pt-32 md:justify-center md:px-8 md:pb-24 md:pt-36">
         <div className="max-w-3xl">
-          <p className="animate-rise text-sm font-medium tracking-[0.22em] text-accent uppercase">
+          <p className="animate-rise text-sm font-semibold tracking-[0.2em] text-accent-light uppercase [text-shadow:0_1px_12px_rgba(0,0,0,0.55)]">
             {t("eyebrow")}
           </p>
 
@@ -41,7 +41,7 @@ export async function Hero() {
             </a>
             <a
               href="#services"
-              className="inline-flex items-center border border-on-dark/35 px-6 py-3.5 text-base font-medium text-on-dark transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center border border-on-dark/35 px-6 py-3.5 text-base font-medium text-on-dark transition-colors hover:border-accent-light hover:text-accent-light"
             >
               {t("ctaSecondary")}
             </a>

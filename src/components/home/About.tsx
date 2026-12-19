@@ -22,10 +22,10 @@ export async function About() {
 
         <div>
           <ScrollReveal>
-            <p className="text-sm font-medium tracking-[0.2em] text-accent uppercase">
+            <p className="text-sm font-semibold tracking-[0.2em] text-accent-light uppercase">
               {t("eyebrow")}
             </p>
-            <h2 className="mt-3 font-display text-4xl tracking-[-0.02em] md:text-5xl">
+            <h2 className="mt-3 font-display text-3xl leading-[1.1] tracking-[-0.02em] whitespace-pre-line sm:text-4xl lg:text-5xl">
               {t("title")}
             </h2>
           </ScrollReveal>
