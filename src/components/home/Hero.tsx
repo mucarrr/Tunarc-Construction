@@ -1,0 +1,53 @@
+import { getTranslations } from "next-intl/server";
+import { SiteMedia } from "@/components/ui/SiteMedia";
+import { media } from "@/lib/media";
+
+export async function Hero() {
+  const t = await getTranslations("hero");
+  const alts = await getTranslations("media.alts");
+
+  return (
+    <section className="relative min-h-svh overflow-hidden bg-ink">
+      <SiteMedia
+        asset={media.hero}
+        alt={alts("hero")}
+        priority
+        sizes="100vw"
+      />
+      <div className="absolute inset-0 bg-linear-to-r from-ink/80 via-ink/45 to-ink/15" />
+      <div className="absolute inset-0 bg-linear-to-t from-ink/75 via-transparent to-ink/35" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[15%] bg-linear-to-b from-black/60 to-transparent" />
+
+      <div className="relative z-10 mx-auto flex min-h-svh max-w-6xl flex-col justify-end px-5 pb-16 pt-32 md:justify-center md:px-8 md:pb-24 md:pt-36">
+        <div className="max-w-3xl">
+          <p className="animate-rise text-sm font-medium tracking-[0.22em] text-accent uppercase">
+            {t("eyebrow")}
+          </p>
+
+          <h1 className="animate-rise-delay mt-5 font-display text-[clamp(2.85rem,6.6vw,5.15rem)] leading-[1.04] tracking-[-0.02em] text-on-dark whitespace-pre-line">
+            {t("headline")}
+          </h1>
+
+          <p className="animate-rise-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-on-dark/80 md:text-xl">
+            {t("sub")}
+          </p>
+
+          <div className="animate-rise-delay-2 mt-10 flex flex-wrap items-center gap-4">
+            <a
+              href="#contact"
+              className="inline-flex items-center bg-on-dark px-6 py-3.5 text-base font-medium tracking-wide text-ink transition-colors hover:bg-bg"
+            >
+              {t("cta")}
+            </a>
+            <a
+              href="#services"
+              className="inline-flex items-center border border-on-dark/35 px-6 py-3.5 text-base font-medium text-on-dark transition-colors hover:border-accent hover:text-accent"
+            >
+              {t("ctaSecondary")}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

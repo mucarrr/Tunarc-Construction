@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "title": "TUNARC Development",
+    "homeTitle": "TUNARC Development | Construction, Architecture & Energy",
+    "description": "European construction, architecture, project management, mechanical services and energy — 22 years of construction and superstructure experience.",
+    "ogAlt": "TUNARC construction site at sunset with tower crane and building frame",
+    "keywords": "TUNARC, TUNARC Development, construction, architecture, project management, MEP, energy, Europe"
+  },
+  "nav": {
+    "services": "Services",
+    "approach": "How we work",
+    "about": "About",
+    "contact": "Contact",
+    "quote": "Get a quote",
+    "privacy": "Privacy"
+  },
+  "hero": {
+    "eyebrow": "22 years in construction & superstructure",
+    "headline": "Built with precision.\nShaped for lasting value.",
+    "sub": "TUNARC delivers construction, design and energy projects across Europe — from boutique builds to complex living environments.",
+    "cta": "Get a quote",
+    "ctaSecondary": "Our services"
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Full-cycle construction & engineering",
+    "sub": "One trusted partner from concept to handover — delivering turnkey construction, structural systems, and energy solutions across Greece and Europe.",
+    "items": {
+      "construction": {
+        "title": "Construction",
+        "body": "Turnkey residential and commercial construction built to Eurocode standards, strict schedules, and high structural quality across Greece and Europe."
+      },
+      "architecture": {
+        "title": "Architecture & interior design",
+        "body": "Architectural design, spatial planning, and custom interior detailing that balance aesthetics, structural function, and long-term property value."
+      },
+      "management": {
+        "title": "Project management",
+        "body": "End-to-end construction planning, site supervision, and technical advisory keeping investors and owners aligned on budget, risk, and timelines."
+      },
+      "mep": {
+        "title": "Mechanical, electrical & plumbing (MEP)",
+        "body": "Integrated MEP engineering—HVAC, electrical, plumbing, and drainage systems—designed for energy efficiency, safety, and long-term reliability."
+      },
+      "energy": {
+        "title": "Energy solutions",
+        "body": "Renewable energy integration, solar systems, and building energy optimization engineered for lower operating costs and sustainable performance."
+      }
+    }
+  },
+  "approach": {
+    "eyebrow": "How we work",
+    "title": "The right project in the right place",
+    "items": {
+      "innovation": {
+        "title": "Modern engineering, proven craft",
+        "body": "We combine modern structural engineering with 22 years of hands-on building expertise—delivering durable commercial and residential projects built to last."
+      },
+      "value": {
+        "title": "Long-term value for investors",
+        "body": "From boutique villas to large residential developments, every project is planned to maximize property value, build quality, and return on investment."
+      },
+      "energy": {
+        "title": "Energy-efficient infrastructure",
+        "body": "We integrate renewable energy and high-efficiency building systems from day one—lowering operating costs and meeting modern European sustainability standards."
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "Who we are",
+    "title": "22 years of building across Greece & Europe.",
+    "body": "From the initial architectural concept to final handover, TUNARC Construction brings 22 years of hands-on experience in residential and commercial builds, superstructure, and energy solutions. Whether it’s a complex development or a turnkey renovation, we deliver reliable site management, clear timelines, and lasting structural quality."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Tell us about your project",
+    "sub": "Planning a construction, renovation, or energy project in Greece or Europe? Share your location, project scope, and ideal timeline below. Our engineering team will review the details and get back to you with clear next steps and a tailored quote.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "consent": "I agree to the processing of my data for the purpose of this enquiry.",
+    "consentLink": "Privacy policy",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Thank you — your message is on its way.",
+    "error": "Something went wrong. Please try again or email us directly.",
+    "directLead": "Need a faster reply?",
+    "direct": "WhatsApp us."
+  },
+  "whatsapp": {
+    "label": "Chat on WhatsApp",
+    "prefill": "Hello TUNARC, I would like to discuss a project."
+  },
+  "media": {
+    "alts": {
+      "hero": "Sunset over a building frame and tower crane on a construction site",
+      "about": "Steel frames rising on an active construction site",
+      "construction": "Construction crew reviewing a concrete slab on site",
+      "architecture": "Looking up through a spiral timber stairwell toward daylight",
+      "management": "Architect marking a floor plan on a drawing table",
+      "mep": "Welder fabricating metalwork on site",
+      "energy": "Solar panel array on an open field",
+      "innovation": "Modern high-rise towers seen from street level",
+      "value": "Sunlit Mediterranean courtyard with stone walls and whitewashed houses",
+      "wind": "Wind turbines at sunset over open land"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you requested does not exist or has moved.",
+    "home": "Back to home"
+  },
+  "footer": {
+    "tagline": "Full-cycle construction, architectural design & energy solutions across Greece and Europe.",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "explore": "Explore",
+    "contact": "Contact"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "description": "How TUNARC Development collects and uses personal data on tunarcdevelopment.com.",
+    "updated": "Last updated: December 2026",
+    "intro": "This policy explains how TUNARC Development (“we”) handles personal data when you use tunarcdevelopment.com or contact us.",
+    "sections": {
+      "controller": {
+        "title": "Controller",
+        "body": "TUNARC Development. Contact: info@tunarcdevelopment.com."
+      },
+      "data": {
+        "title": "Data we collect",
+        "body": "When you submit the contact form we process your name, email, phone number and message content, plus technical metadata needed to deliver and secure the request (such as IP-based rate limiting)."
+      },
+      "purpose": {
+        "title": "Purpose and legal basis",
+        "body": "We use this data to respond to your enquiry (legitimate interest / steps prior to a contract). We do not sell personal data."
+      },
+      "retention": {
+        "title": "Retention",
+        "body": "Enquiry records are kept only as long as needed to handle your request and meet legal obligations, then deleted or anonymised."
+      },
+      "rights": {
+        "title": "Your rights",
+        "body": "Depending on applicable law (including GDPR), you may request access, rectification, erasure, restriction or objection. Contact info@tunarcdevelopment.com."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "body": "This site does not use marketing cookies. Essential technical storage may be used for security and locale routing."
+      }
+    }
+  }
+}
