@@ -112,3 +112,33 @@ body {
 .animate-rise-delay-2 {
   animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
 }
+
+/* Tall phones: restore original hero type; keep compact sizes on short screens */
+@media (max-width: 767px) and (min-height: 800px) {
+  .hero-copy {
+    padding-bottom: 8rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.875rem;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-title {
+    font-size: clamp(2.85rem, 6.6vw, 5.15rem);
+  }
+
+  .hero-sub {
+    font-size: 1.125rem;
+  }
+
+  .hero-ctas {
+    margin-top: 2.5rem;
+    gap: 1rem;
+  }
+
+  .hero-cta {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+}

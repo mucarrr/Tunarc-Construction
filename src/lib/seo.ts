@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { routing, type Locale } from "@/i18n/routing";
-import { absoluteUrl, languageAlternates, site } from "@/lib/site";
+import { absoluteUrl, getSiteUrl, languageAlternates, site } from "@/lib/site";
 
 export const ogSize = { width: 1200, height: 630 } as const;
 
@@ -42,8 +42,10 @@ export function pageMetadata({
   const resolved = asLocale(locale);
   const url = absoluteUrl(resolved, path);
   const socialTitle = shareTitle ?? title;
+  const imageUrl = `${getSiteUrl()}${ogImagePath(resolved)}`;
   const image = {
-    url: ogImagePath(resolved),
+    url: imageUrl,
+    ...(imageUrl.startsWith("https://") ? { secureUrl: imageUrl } : {}),
     width: ogSize.width,
     height: ogSize.height,
     alt: ogAlt,

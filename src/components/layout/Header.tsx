@@ -36,13 +36,17 @@ export function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-colors duration-300",
-        overlay ? "bg-transparent" : "bg-bg/90 backdrop-blur-md",
+        overlay
+          ? "bg-transparent"
+          : open
+            ? "bg-bg"
+            : "bg-bg/90 backdrop-blur-md",
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 md:px-8 md:py-2.5">
         <Link
           href="/"
-          className="relative block h-[4.6rem] w-[8.65rem] shrink-0 md:h-22 md:w-[10.35rem]"
+          className="relative block h-15 w-[7.05rem] shrink-0 md:h-22 md:w-[10.35rem]"
         >
           <Image
             src={overlay ? "/brand/logo-dark.svg" : "/brand/logo-light.svg"}
@@ -86,6 +90,7 @@ export function Header() {
           type="button"
           className="relative flex h-10 w-10 flex-col items-center justify-center gap-1.5 xl:hidden"
           aria-expanded={open}
+          aria-controls="mobile-nav"
           aria-label="Menu"
           onClick={() => setOpen((v) => !v)}
         >
@@ -114,28 +119,34 @@ export function Header() {
       </div>
 
       {open ? (
-        <div className="border-t border-line bg-bg/95 px-5 py-6 backdrop-blur xl:hidden">
-          <div className="flex flex-col gap-4">
-            {anchors.map((link) => (
-              <a
-                key={link.key}
-                href={hrefFor(link.hash)}
-                className="text-lg font-normal leading-normal text-ink"
-                onClick={() => setOpen(false)}
-              >
-                {t(link.key)}
-              </a>
-            ))}
-            <LocaleSwitcher className="pt-1" />
+        <nav
+          id="mobile-nav"
+          className="xl:hidden"
+          aria-label="Primary"
+        >
+          <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pb-10 pt-3 text-center">
+            <div className="flex w-full flex-col items-center gap-5">
+              {anchors.map((link) => (
+                <a
+                  key={link.key}
+                  href={hrefFor(link.hash)}
+                  className="font-display text-2xl tracking-[-0.02em] text-ink"
+                  onClick={() => setOpen(false)}
+                >
+                  {t(link.key)}
+                </a>
+              ))}
+            </div>
+            <LocaleSwitcher className="mt-8" />
             <a
               href={hrefFor("contact")}
-              className="mt-2 inline-flex w-fit bg-ink px-5 py-3 text-base font-medium text-on-dark"
+              className="mt-6 inline-flex bg-ink px-6 py-3.5 text-base font-medium text-on-dark"
               onClick={() => setOpen(false)}
             >
               {t("quote")}
             </a>
           </div>
-        </div>
+        </nav>
       ) : null}
     </header>
   );
