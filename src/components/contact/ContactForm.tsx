@@ -7,6 +7,7 @@ import {
   submitContact,
   type ContactState,
 } from "@/lib/contact/actions";
+import type { ContactField } from "@/lib/contact/schema";
 import { cn } from "@/lib/cn";
 
 const initial: ContactState = { ok: false };
@@ -16,8 +17,15 @@ export function ContactForm() {
   const locale = useLocale();
   const [state, action, pending] = useActionState(submitContact, initial);
 
-  const fieldError = (name: string) =>
-    state.fields?.includes(name) ? "border-red-700/50" : "border-line";
+  const hasField = (name: ContactField) => Boolean(state.fields?.includes(name));
+  const fieldError = (name: ContactField) =>
+    hasField(name) ? "border-red-700/50" : "border-line";
+  const fieldMessage = (name: ContactField) =>
+    hasField(name) ? (
+      <p id={`${name}-error`} className="text-sm text-red-800" role="alert">
+        {t(`errors.${name}`)}
+      </p>
+    ) : null;
 
   return (
     <form action={action} className="relative space-y-5" noValidate>
@@ -34,11 +42,14 @@ export function ContactForm() {
             name="name"
             required
             minLength={2}
+            aria-invalid={hasField("name")}
+            aria-describedby={hasField("name") ? "name-error" : undefined}
             className={cn(
               "w-full border bg-transparent px-3 py-3 text-base text-ink outline-none transition-colors focus:border-accent",
               fieldError("name"),
             )}
           />
+          {fieldMessage("name")}
         </label>
         <label className="block space-y-2 text-base">
           <span className="text-muted">{t("email")}</span>
@@ -46,11 +57,14 @@ export function ContactForm() {
             name="email"
             type="email"
             required
+            aria-invalid={hasField("email")}
+            aria-describedby={hasField("email") ? "email-error" : undefined}
             className={cn(
               "w-full border bg-transparent px-3 py-3 text-base text-ink outline-none transition-colors focus:border-accent",
               fieldError("email"),
             )}
           />
+          {fieldMessage("email")}
         </label>
       </div>
 
@@ -61,11 +75,14 @@ export function ContactForm() {
           type="tel"
           required
           minLength={6}
+          aria-invalid={hasField("phone")}
+          aria-describedby={hasField("phone") ? "phone-error" : undefined}
           className={cn(
             "w-full border bg-transparent px-3 py-3 text-base text-ink outline-none transition-colors focus:border-accent",
             fieldError("phone"),
           )}
         />
+        {fieldMessage("phone")}
       </label>
 
       <label className="block space-y-2 text-base">
@@ -75,28 +92,36 @@ export function ContactForm() {
           required
           minLength={10}
           rows={5}
+          aria-invalid={hasField("message")}
+          aria-describedby={hasField("message") ? "message-error" : undefined}
           className={cn(
             "w-full resize-y border bg-transparent px-3 py-3 text-base text-ink outline-none transition-colors focus:border-accent",
             fieldError("message"),
           )}
         />
+        {fieldMessage("message")}
       </label>
 
-      <label className="flex items-start gap-3 text-base text-ink-soft">
-        <input
-          name="consent"
-          type="checkbox"
-          value="on"
-          required
-          className="mt-1 size-4 accent-accent"
-        />
-        <span>
-          {t("consent")}{" "}
-          <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
-            {t("consentLink")}
-          </Link>
-        </span>
-      </label>
+      <div className="space-y-2">
+        <label className="flex items-start gap-3 text-base text-ink-soft">
+          <input
+            name="consent"
+            type="checkbox"
+            value="on"
+            required
+            aria-invalid={hasField("consent")}
+            aria-describedby={hasField("consent") ? "consent-error" : undefined}
+            className="mt-1 size-4 accent-accent"
+          />
+          <span>
+            {t("consent")}{" "}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
+              {t("consentLink")}
+            </Link>
+          </span>
+        </label>
+        {fieldMessage("consent")}
+      </div>
 
       <button
         type="submit"
@@ -111,7 +136,12 @@ export function ContactForm() {
           {t("success")}
         </p>
       ) : null}
-      {state.error ? (
+      {state.rateLimited ? (
+        <p className="text-base text-red-800" role="alert">
+          {t("rateLimited")}
+        </p>
+      ) : null}
+      {state.error && !state.fields?.length && !state.rateLimited ? (
         <p className="text-base text-red-800" role="alert">
           {t("error")}
         </p>

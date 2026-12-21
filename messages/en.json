@@ -85,6 +85,14 @@
     "sending": "Sending…",
     "success": "Thank you — your message is on its way.",
     "error": "Something went wrong. Please try again or email us directly.",
+    "rateLimited": "Too many requests. Please wait a minute and try again.",
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "phone": "Please enter a valid phone number.",
+      "message": "Message must be at least 10 characters.",
+      "consent": "Please tick the privacy box."
+    },
     "directLead": "Need a faster reply?",
     "direct": "WhatsApp us."
   },

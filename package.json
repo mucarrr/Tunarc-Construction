@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/lib/contact/message.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/contact/*.test.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

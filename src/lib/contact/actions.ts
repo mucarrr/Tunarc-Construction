@@ -1,50 +1,30 @@
 "use server";
 
 import { headers } from "next/headers";
-import { z } from "zod";
 import { isRateLimited } from "@/lib/contact/rate-limit";
+import {
+  contactSchema,
+  contactValidationFields,
+  readContactForm,
+  type ContactField,
+} from "@/lib/contact/schema";
 import { sendContactEmail } from "@/lib/contact/send";
-
-const schema = z.object({
-  name: z.string().trim().min(2).max(120),
-  email: z.string().trim().email().max(160),
-  phone: z.string().trim().min(6).max(40),
-  message: z.string().trim().min(10).max(2000),
-  consent: z.enum(["on", "true", "1"]),
-  company: z.string().optional(),
-  locale: z.string().optional(),
-});
 
 export type ContactState = {
   ok: boolean;
   error?: boolean;
-  fields?: string[];
+  fields?: ContactField[];
+  rateLimited?: boolean;
 };
-
-function fieldString(value: FormDataEntryValue | null): string {
-  return typeof value === "string" ? value : "";
-}
 
 export async function submitContact(
   _prev: ContactState,
   formData: FormData,
 ): Promise<ContactState> {
-  const parsed = schema.safeParse({
-    name: fieldString(formData.get("name")),
-    email: fieldString(formData.get("email")),
-    phone: fieldString(formData.get("phone")),
-    message: fieldString(formData.get("message")),
-    consent: fieldString(formData.get("consent")) || undefined,
-    company: fieldString(formData.get("company")),
-    locale: fieldString(formData.get("locale")) || undefined,
-  });
+  const parsed = contactSchema.safeParse(readContactForm(formData));
 
   if (!parsed.success) {
-    const fields = [
-      ...new Set(
-        parsed.error.issues.map((issue) => String(issue.path[0] ?? "form")),
-      ),
-    ];
+    const fields = contactValidationFields(parsed.error.issues);
     console.error("contact.validation_failed", { fields });
     return { ok: false, error: true, fields };
   }
@@ -60,7 +40,8 @@ export async function submitContact(
     "unknown";
 
   if (isRateLimited(`contact:${ip}`)) {
-    return { ok: false, error: true };
+    console.error("contact.rate_limited", { ip });
+    return { ok: false, error: true, rateLimited: true };
   }
 
   const sent = await sendContactEmail({
