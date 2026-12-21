@@ -15,7 +15,7 @@ export function ogLocale(locale: string): string {
 }
 
 export function ogImagePath(locale: string): string {
-  return locale === "el" ? "/og/el.jpg" : "/og/en.jpg";
+  return locale === "el" ? "/og/el.jpg?v=2" : "/og/en.jpg?v=2";
 }
 
 type PageMetaInput = {
