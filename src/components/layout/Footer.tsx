@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { site } from "@/lib/site";
+import { formatSiteAddress, site, siteAddressMapsUrl } from "@/lib/site";
 
 const anchors = [
   { hash: "services", key: "services" as const },
@@ -22,6 +22,7 @@ export async function Footer() {
   const nav = await getTranslations("nav");
   const wa = await getTranslations("whatsapp");
   const locale = await getLocale();
+  const address = formatSiteAddress(locale === "el" ? "el" : "en");
   const year = new Date().getFullYear();
   const waDigits = site.whatsapp.replace(/\D/g, "");
   const waHref = waDigits
@@ -87,6 +88,14 @@ export async function Footer() {
                 WhatsApp · {formatWhatsApp(waDigits)}
               </a>
             ) : null}
+            <a
+              href={siteAddressMapsUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block whitespace-pre-line text-on-dark/70 transition-colors hover:text-on-dark"
+            >
+              {address}
+            </a>
             <Link
               href="/privacy"
               className="block text-on-dark/70 transition-colors hover:text-on-dark"
